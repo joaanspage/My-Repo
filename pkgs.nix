@@ -41,8 +41,26 @@
     unzip  
     xwayland-satellite
     foot  
-    vscode
     vscodium
+
+     # C / C++
+  gcc
+  gnumake
+  cmake
+
+  # Python
+  python3
+
+  # Rust
+  rustc
+  cargo
+
+  # Lua
+  lua
+
+  # JavaScript / TypeScript
+  nodejs
+
 
  # --- Daily Applications ---
    
