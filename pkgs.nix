@@ -41,7 +41,6 @@
     unzip  
     xwayland-satellite
     foot  
-    vscodium
     vscode
 
      # C / C++
