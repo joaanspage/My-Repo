@@ -42,7 +42,16 @@
     xwayland-satellite
     foot  
     vscode
-
+    luaPackages.tree-sitter-cli
+    vlc
+    fd
+    fzf
+    ripgrep    
+    clang
+    clang-tools
+    tree-sitter
+    obsidian
+    
      # C / C++
   gcc
   gnumake

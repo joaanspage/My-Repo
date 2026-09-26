@@ -19,6 +19,10 @@
     "flakes"
  ];
 
+ programs.fish.enable = true;
+
+ users.users.catniko.shell = pkgs.fish;
+
  services.upower.enable = true;
 
  services.power-profiles-daemon.enable = true;
