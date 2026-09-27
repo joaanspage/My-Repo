@@ -51,7 +51,7 @@
     clang-tools
     tree-sitter
     obsidian
-    
+    librewolf 
      # C / C++
   gcc
   gnumake
