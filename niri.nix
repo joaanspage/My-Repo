@@ -10,7 +10,10 @@
   environment.systemPackages = with pkgs; [
     cliphist
     wl-clipboard
-    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     rofi
+    wlogout
+    swaylock
+    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
+  security.pam.services.swaylock = {};
 }

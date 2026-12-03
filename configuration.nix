@@ -12,20 +12,31 @@
       ./hardware-configuration.nix
       #this is my niri conf
       ./niri.nix   
- ];
+      #windowManager(dwm)
+    #  ./dwm.nix
+];
+
+programs.gamemode.enable = true;
 
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
  ];
 
+#this is for wifi
+  networking.networkmanager.wifi.powersave = false;
+  hardware.enableAllFirmware = true;
 
-  hardware.opentabletdriver.enable = true;
+# some bs for osu stable
 
-  # Required by OpenTabletDriver
-  hardware.uinput.enable = true;
-  boot.kernelModules = [ "uinput" ];
+  environment.systemPackages = [
+    inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-stable
+  ];
 
+nix.settings = {
+  substituters = [ "https://nix-gaming.cachix.org" ];
+  trusted-public-keys = [ "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4=" ];
+};
 
  programs.fish.enable = true;
 
@@ -134,8 +145,6 @@ environment.variables.GSETTINGS_SCHEMA_DIR =
     variant = "";
   };
 
-  services.printing.enable = true;
-
   # Audio
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -144,6 +153,7 @@ environment.variables.GSETTINGS_SCHEMA_DIR =
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    lowLatency.enable = true;
     # If you want to use JACK applications, uncomment this
     #jack.enable = true;
 
@@ -159,21 +169,7 @@ environment.variables.GSETTINGS_SCHEMA_DIR =
     isNormalUser = true;
     description = "CatNiko";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-      kdePackages.kate
-    #  thunderbird
-    ];
   };
-
-  #for bluetooth  
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-};
-
-  # Optional graphical Bluetooth manager
-  services.blueman.enable = true;
-  
   #more bluetooth shenanigans to play oneshot
   services.udev.extraRules = "KERNEL==\"hidraw*\", ATTRS{idVendor}==\"045E\", ATTRS{idProduct}==\"*\", MODE=\"0660\", TAG+=\"uaccess\"";
   hardware.xpadneo.enable = true;

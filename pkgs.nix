@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-
+ { pkgs, config, lib, ... }:
 {
   # Required to allow proprietary software like Discord to install
   nixpkgs.config.allowUnfree = true;
@@ -14,7 +13,6 @@
     git
     wget
     neovim
-    vim
     htop
     nixfmt
     fastfetch
@@ -22,8 +20,6 @@
     kdePackages.dolphin
     glib
     swayimg
-    easyeffects
-    rnnoise-plugin
     bibata-cursors
     unimatrix
     cava
@@ -41,7 +37,6 @@
     unzip  
     xwayland-satellite
     foot  
-    vscode
     luaPackages.tree-sitter-cli
     vlc
     fd
@@ -52,7 +47,18 @@
     tree-sitter
     obsidian
     librewolf 
-     # C / C++
+    ghostty
+    yazi
+    alacritty
+    kitty
+    lutris
+    unrar
+    unimatrix
+    cowsay
+    motrix
+    bolt-launcher
+    lazygit
+    # C / C++
   gcc
   gnumake
   cmake
@@ -78,10 +84,7 @@
     audacious-plugins  # Adds Winamp skin support and extra audio effects
     osu-lazer-bin
     etterna
-
     # --- Extras for i3 session ---
-
-    kitty
     feh                
 
   ];
