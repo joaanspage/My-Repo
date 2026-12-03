@@ -13,7 +13,7 @@
       #this is my niri conf
       ./niri.nix   
       #windowManager(dwm)
-    #  ./dwm.nix
+      ./dwm.nix
 ];
 
 programs.gamemode.enable = true;
@@ -122,11 +122,21 @@ environment.variables.GSETTINGS_SCHEMA_DIR =
 #    ];
 #  };
 
-  # DESKTOP ENVIRONMENT (KDE PLASMA 6) & SDDM LOGIN
-  services.displayManager.sddm.enable = true;
-  services.displayManager.sddm.wayland.enable = false; 
+# DESKTOP ENVIRONMENT (KDE PLASMA 6) & SDDM LOGIN
+services.displayManager = {
+  sddm.enable = false;
+  ly.enable = true;
+
+  ly.x11Support = true;
+};
+services.xserver.verbose = 7;
 #  services.desktopManager.plasma6.enable = true;
 #  services.displayManager.defaultSession = "plasmax11"; 
+
+services.logind = {
+  lidSwitch = "ignore";
+  lidSwitchExternalPower = "ignore";
+};
 
  # CUSTOM PLASMA + i3 HYBRID SESSION ARRAYS
  #   services.xserver.displayManager.session = [
