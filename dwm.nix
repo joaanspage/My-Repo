@@ -2,6 +2,10 @@
 { config, pkgs, inputs, lib, ... }:
 
 {
+  environment.sessionVariables = {
+  XCURSOR_THEME = "Bibata-Modern-Classic";
+  XCURSOR_SIZE = "20";
+};
   services.xserver.windowManager.dwm = {
     enable = true;
 
@@ -17,13 +21,14 @@
         --mode 1920x1080 \
         --rate 144 \
         --primary \
+      ${pkgs.xorg.xrdb}/bin/xrdb -merge /home/catniko/.Xresources
         --output eDP-1-1 --off
     '';
   };
 
   environment.systemPackages = with pkgs; [
     # Applications
-    foot
+    st
     dmenu
     pcmanfm
 

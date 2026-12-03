@@ -75,7 +75,7 @@ static const char *dmenucmd[] = {
     NULL
 };
 
-static const char *termcmd[] = { "foot", NULL };
+static const char *termcmd[] = { "st", NULL };
 
 /* keyboard shortcuts */
 static const Key keys[] = {

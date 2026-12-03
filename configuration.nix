@@ -16,6 +16,12 @@
       ./dwm.nix
 ];
 
+services.logind = {
+  lidSwitch = "ignore";
+  lidSwitchExternalPower = "ignore";
+  lidSwitchDocked = "ignore";
+};
+
 programs.gamemode.enable = true;
 
   nix.settings.experimental-features = [
@@ -132,11 +138,6 @@ services.displayManager = {
 services.xserver.verbose = 7;
 #  services.desktopManager.plasma6.enable = true;
 #  services.displayManager.defaultSession = "plasmax11"; 
-
-services.logind = {
-  lidSwitch = "ignore";
-  lidSwitchExternalPower = "ignore";
-};
 
  # CUSTOM PLASMA + i3 HYBRID SESSION ARRAYS
  #   services.xserver.displayManager.session = [
