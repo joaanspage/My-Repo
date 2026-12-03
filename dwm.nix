@@ -2,10 +2,17 @@
 { config, pkgs, inputs, lib, ... }:
 
 {
-  environment.sessionVariables = {
-  XCURSOR_THEME = "Bibata-Modern-Classic";
-  XCURSOR_SIZE = "20";
+
+  services.picom = {
+  enable = true;
+  backend = "glx";
 };
+
+  environment.sessionVariables = {
+    XCURSOR_THEME = "Bibata-Modern-Classic";
+    XCURSOR_SIZE = "20";
+  };
+
   services.xserver.windowManager.dwm = {
     enable = true;
 
@@ -16,48 +23,37 @@
     });
 
     extraSessionCommands = ''
+      ${pkgs.feh}/bin/feh --bg-fill "/home/catniko/Pictures/Normal Photos/wallhaven-yqezmx_1920x1080.png"
+
       ${pkgs.xorg.xrandr}/bin/xrandr \
         --output HDMI-0 \
         --mode 1920x1080 \
         --rate 144 \
         --primary \
-      ${pkgs.xorg.xrdb}/bin/xrdb -merge /home/catniko/.Xresources
         --output eDP-1-1 --off
+
+      ${pkgs.xorg.xrdb}/bin/xrdb -merge /home/catniko/.Xresources
     '';
   };
 
   environment.systemPackages = with pkgs; [
-    # Applications
     st
+    kitty
     dmenu
     pcmanfm
-
-    # Wallpaper
     feh
-
-    # Notifications
     dunst
     libnotify
-
-    # Clipboard
     xclip
     xsel
-
-    # System tray
     networkmanagerapplet
-
-    # Audio
     pavucontrol
-
-    # Authentication
     polkit_gnome
-
-    # Display utilities
     xorg.xrandr
     xorg.xsetroot
+    xorg.xrdb
   ];
 
-  # Authentication agent
   systemd.user.services.polkit-gnome-authentication-agent-1 = {
     description = "Polkit GNOME Authentication Agent";
     wantedBy = [ "graphical-session.target" ];

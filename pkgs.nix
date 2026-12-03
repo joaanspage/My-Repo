@@ -4,10 +4,6 @@
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-   (discord.override {
-     withVencord = true;
-     })
-
     # --- System Tools & Utilities ---
     curl
     git
@@ -79,7 +75,7 @@
 
  # --- Daily Applications ---
    
-    discord
+    vesktop
     audacious
     audacious-plugins  # Adds Winamp skin support and extra audio effects
     osu-lazer-bin
