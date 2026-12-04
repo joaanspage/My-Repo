@@ -7,7 +7,7 @@ static const unsigned int snap = 32;
 static const int showbar = 1;
 static const int topbar = 1;
 static const int vertpad = 8;
-static const int sidepad = 40;
+static const int sidepad = 120;
 
 static const char *barlogo = "";
 
@@ -77,8 +77,7 @@ static const char *dmenucmd[] = {
     "-sf", col_bg,
     "-x", "40",
     "-y", "8",
-    "-w", "1840",
-    "-h", "30",
+    "-z", "1840",
     NULL
 };
 

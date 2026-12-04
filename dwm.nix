@@ -1,8 +1,13 @@
-
 { config, pkgs, inputs, lib, ... }:
 
+let
+  dmenuXYW = pkgs.dmenu.overrideAttrs (oldAttrs: {
+    patches = (oldAttrs.patches or []) ++ [
+      ./dwm/patches/dmenu-xyw-5.2.diff
+    ];
+  });
+in
 {
-
   services.picom = {
   enable = true;
   backend = "glx";
@@ -41,7 +46,7 @@
   environment.systemPackages = with pkgs; [
     st
     kitty
-    dmenu
+    dmenuXYW
     pcmanfm
     feh
     dunst
