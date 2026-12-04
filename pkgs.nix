@@ -54,7 +54,8 @@
     bolt-launcher
     lazygit
     nerd-fonts.iosevka
-
+    flameshot
+    neofetch
     # C / C++
   gcc
   gnumake

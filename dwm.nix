@@ -25,6 +25,10 @@ in
   postPatch = (oldAttrs.postPatch or "") + ''
   patch -p1 < ${./dwm/patches/barpadding-6.6.diff}
   patch -p1 < ${./dwm/patches/logo.diff}
+
+  substituteInPlace dwm.c \
+    --replace-fail 'bh = drw->fonts->h + 2;' 'bh = drw->fonts->h + 6;'
+
   cp ${./dwm/config.h} config.h
 '';
 });
