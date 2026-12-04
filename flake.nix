@@ -5,20 +5,10 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nix-gaming.url = "github:fufexan/nix-gaming";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    
-      noctalia = {
-    url = "github:noctalia-dev/noctalia";
-    inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hyprmod = {
-      url = "github:BlueManCZ/hyprmod";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
   };
 
   outputs = { self, nixpkgs, nix-gaming, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.solstice = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       specialArgs = {

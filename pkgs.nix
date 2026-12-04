@@ -13,7 +13,6 @@
     nixfmt
     fastfetch
     btop
-    kdePackages.dolphin
     glib
     swayimg
     bibata-cursors
@@ -54,6 +53,8 @@
     motrix
     bolt-launcher
     lazygit
+    nerd-fonts.iosevka
+
     # C / C++
   gcc
   gnumake

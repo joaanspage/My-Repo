@@ -6,28 +6,31 @@ static const unsigned int borderpx = 2;
 static const unsigned int snap = 32;
 static const int showbar = 1;
 static const int topbar = 1;
+static const int vertpad = 8;
+static const int sidepad = 24;
 
 static const char *fonts[] = {
-    "JetBrainsMono Nerd Font:size=10"
+    "Iosevka Nerd Font:size=10"
 };
 
 static const char dmenufont[] = "JetBrainsMono Nerd Font:size=10";
 
-static const char col_gray1[] = "#222222";
-static const char col_gray2[] = "#444444";
-static const char col_gray3[] = "#bbbbbb";
-static const char col_gray4[] = "#eeeeee";
-static const char col_cyan[]  = "#005577";
-static const char col_brown[] = "#8B5A2B";
+/* Mocha color palette */
+static const char col_bg[]      = "#211C19";
+static const char col_surface[] = "#342923";
+static const char col_brown[]   = "#604638";
+static const char col_accent[]  = "#B58B69";
+static const char col_text[]    = "#E8D8C8";
 
 static const char *colors[][3] = {
-    [SchemeNorm] = { col_gray3, col_gray1, col_gray2 },
-    [SchemeSel]  = { col_gray4, col_gray1, col_brown },
+    /*               fg          bg          border   */
+    [SchemeNorm] = { col_text,   col_bg,      col_surface },
+    [SchemeSel]  = { col_bg,     col_accent,  col_accent  },
 };
 
 /* tagging */
 static const char *tags[] = {
-    "1", "2", "3", "4", "5", "6", "7", "8", "9"
+    "C", "A", "T", "N", "I", "K", "O", ":", "3"
 };
 
 static const Rule rules[] = {
@@ -66,10 +69,10 @@ static const char *dmenucmd[] = {
     "dmenu_run",
     "-m", dmenumon,
     "-fn", dmenufont,
-    "-nb", col_gray1,
-    "-nf", col_gray3,
-    "-sb", col_brown,
-    "-sf", col_gray4,
+    "-nb", col_bg,
+    "-nf", col_text,
+    "-sb", col_accent,
+    "-sf", col_bg,
     NULL
 };
 

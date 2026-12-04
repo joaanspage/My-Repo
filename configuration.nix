@@ -4,14 +4,8 @@
   imports =
     [ # Those are my pkgs:
       ./pkgs.nix
-      #hyprland file
-    #  ./hyprland.nix
-      #kde file
-    #  ./kde.nix
       #this is my hardware config
       ./hardware-configuration.nix
-      #this is my niri conf
-      ./niri.nix   
       #windowManager(dwm)
       ./dwm.nix
 ];
@@ -20,6 +14,13 @@ services.logind = {
   lidSwitch = "ignore";
   lidSwitchExternalPower = "ignore";
   lidSwitchDocked = "ignore";
+};
+
+xdg.portal = {
+  enable = true;
+  extraPortals = with pkgs; [
+    xdg-desktop-portal-gtk
+  ];
 };
 
 programs.gamemode.enable = true;
@@ -118,39 +119,16 @@ environment.variables.GSETTINGS_SCHEMA_DIR =
     };
   };
 
-  # WINDOW MANAGER (i3) SETUP
-#  services.xserver.windowManager.i3 = {
-#    enable = true;
-#    extraPackages = with pkgs; [
-#      i3status
-#      i3lock
-#      dmenu
-#    ];
-#  };
 
-# DESKTOP ENVIRONMENT (KDE PLASMA 6) & SDDM LOGIN
 services.displayManager = {
   sddm.enable = false;
   ly.enable = true;
 
   ly.x11Support = true;
 };
-services.xserver.verbose = 7;
-#  services.desktopManager.plasma6.enable = true;
-#  services.displayManager.defaultSession = "plasmax11"; 
 
- # CUSTOM PLASMA + i3 HYBRID SESSION ARRAYS
- #   services.xserver.displayManager.session = [
- #   {
- #     manage = "desktop";
- #     name = "plasmax11"; 
- #     start = ''
- #       exec env KDEWM=${pkgs.i3}/bin/i3 /run/current-system/sw/bin/startplasma-x11
- #     '';
- #   }
- # ];
- 
- # Configure keymap in X11
+
+# Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
     variant = "";
@@ -181,9 +159,6 @@ services.xserver.verbose = 7;
     description = "CatNiko";
     extraGroups = [ "networkmanager" "wheel" ];
   };
-  #more bluetooth shenanigans to play oneshot
-  services.udev.extraRules = "KERNEL==\"hidraw*\", ATTRS{idVendor}==\"045E\", ATTRS{idProduct}==\"*\", MODE=\"0660\", TAG+=\"uaccess\"";
-  hardware.xpadneo.enable = true;
 
   # Install firefox.
   programs.firefox.enable = true;

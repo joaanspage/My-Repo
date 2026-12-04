@@ -16,11 +16,12 @@
   services.xserver.windowManager.dwm = {
     enable = true;
 
-    package = pkgs.dwm.overrideAttrs (oldAttrs: {
-      postPatch = (oldAttrs.postPatch or "") + ''
-        cp ${./dwm/config.h} config.h
-      '';
-    });
+  package = pkgs.dwm.overrideAttrs (oldAttrs: {
+  postPatch = (oldAttrs.postPatch or "") + ''
+    patch -p1 < ${./dwm/patches/barpadding-6.6.diff}
+    cp ${./dwm/config.h} config.h
+  '';
+});
 
     extraSessionCommands = ''
       ${pkgs.feh}/bin/feh --bg-fill "/home/catniko/Pictures/Normal Photos/wallhaven-yqezmx_1920x1080.png"
