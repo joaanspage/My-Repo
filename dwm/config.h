@@ -6,8 +6,8 @@ static const unsigned int borderpx = 2;
 static const unsigned int snap = 32;
 static const int showbar = 1;
 static const int topbar = 1;
-static const int vertpad = 12;
 static const int sidepad = 120;
+static const int vertpad = 0;
 
 static const char *barlogo = "";
 
@@ -69,6 +69,7 @@ static char dmenumon[2] = "0";
 
 static const char *dmenucmd[] = {
     "dmenu_run",
+    "-b",
     "-m", dmenumon,
     "-fn", dmenufont,
     "-nb", col_bg,
@@ -76,7 +77,6 @@ static const char *dmenucmd[] = {
     "-sb", col_accent,
     "-sf", col_bg,
     "-x", "40",
-    "-y", "8",
     "-z", "1840",
     NULL
 };

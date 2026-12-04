@@ -56,9 +56,9 @@ in
     networkmanagerapplet
     pavucontrol
     polkit_gnome
-    xorg.xrandr
-    xorg.xsetroot
-    xorg.xrdb
+    xrandr
+    xsetroot
+    xrdb
   ];
 
   systemd.user.services.polkit-gnome-authentication-agent-1 = {
