@@ -55,7 +55,7 @@
     lazygit
     nerd-fonts.iosevka
     flameshot
-    neofetch
+    hyfetch
     # C / C++
   gcc
   gnumake
