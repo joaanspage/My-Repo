@@ -6,7 +6,7 @@ static const unsigned int borderpx = 2;
 static const unsigned int snap = 32;
 static const int showbar = 1;
 static const int topbar = 1;
-static const int vertpad = 8;
+static const int vertpad = 12;
 static const int sidepad = 120;
 
 static const char *barlogo = "";
