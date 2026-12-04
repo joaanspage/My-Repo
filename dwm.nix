@@ -18,9 +18,10 @@
 
   package = pkgs.dwm.overrideAttrs (oldAttrs: {
   postPatch = (oldAttrs.postPatch or "") + ''
-    patch -p1 < ${./dwm/patches/barpadding-6.6.diff}
-    cp ${./dwm/config.h} config.h
-  '';
+  patch -p1 < ${./dwm/patches/barpadding-6.6.diff}
+  patch -p1 < ${./dwm/patches/logo.diff}
+  cp ${./dwm/config.h} config.h
+'';
 });
 
     extraSessionCommands = ''

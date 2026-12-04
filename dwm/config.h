@@ -7,7 +7,9 @@ static const unsigned int snap = 32;
 static const int showbar = 1;
 static const int topbar = 1;
 static const int vertpad = 8;
-static const int sidepad = 24;
+static const int sidepad = 40;
+
+static const char *barlogo = "";
 
 static const char *fonts[] = {
     "Iosevka Nerd Font:size=10"
@@ -73,6 +75,10 @@ static const char *dmenucmd[] = {
     "-nf", col_text,
     "-sb", col_accent,
     "-sf", col_bg,
+    "-x", "40",
+    "-y", "8",
+    "-w", "1840",
+    "-h", "30",
     NULL
 };
 
