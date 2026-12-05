@@ -6,8 +6,10 @@
       ./pkgs.nix
       #this is my hardware config
       ./hardware-configuration.nix
-      #windowManager(dwm)
-      ./dwm.nix
+      #windowManager(dwm)     
+     ./dwm.nix
+      #modules
+      ./modulesorscripts/appimages.nix
 ];
 
 services.logind = {
@@ -125,6 +127,11 @@ services.displayManager = {
   ly.enable = true;
 
   ly.x11Support = true;
+};
+
+programs.appimage = {
+  enable = true;
+  binfmt = true;
 };
 
 
