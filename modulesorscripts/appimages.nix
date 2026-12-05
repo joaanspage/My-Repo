@@ -17,12 +17,15 @@ let
     pname = "spotiflac";
     src = /home/catniko/appimages/SpotiFLAC-v5.2.7-linux-x86_64.AppImage;
     extraPkgs = pkgs: with pkgs; [
-      json-glib
+     json-glib
       libsecret
       gtk3
       glib
       webkitgtk_4_1
-    ];
+      libepoxy
+      libayatana-appindicator
+      xdg-user-dirs
+   ];
   };
 in
 {
