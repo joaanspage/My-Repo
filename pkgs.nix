@@ -51,11 +51,11 @@
     unimatrix
     cowsay
     motrix
-    bolt-launcher
     lazygit
     nerd-fonts.iosevka
     flameshot
     hyfetch
+    supertuxkart
     # C / C++
   gcc
   gnumake
