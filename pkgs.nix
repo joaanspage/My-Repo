@@ -56,7 +56,9 @@
     flameshot
     hyfetch
     supertuxkart
-    # C / C++
+    spotiflac
+
+# C / C++
   gcc
   gnumake
   cmake
