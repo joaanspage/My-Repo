@@ -142,10 +142,6 @@ services.displayManager = {
   ly.x11Support = true;
 };
 
-programs.appimage = {
-  enable = true;
-  binfmt = true;
-};
 
 
 # Configure keymap in X11
