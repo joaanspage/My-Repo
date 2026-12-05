@@ -34,7 +34,7 @@ in
 });
 
     extraSessionCommands = ''
-      ${pkgs.feh}/bin/feh --bg-fill "/home/catniko/Pictures/Normal Photos/wallhaven-yqmym3k_1920x1080.png"
+      ${pkgs.feh}/bin/feh --bg-fill "/home/catniko/Pictures/Normal Photos/wallhaven-yqmy3k_1920x1080.png"
 
       ${pkgs.xorg.xrandr}/bin/xrandr \
         --output HDMI-0 \

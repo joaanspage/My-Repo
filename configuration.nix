@@ -142,7 +142,7 @@ services.displayManager = {
   ly.x11Support = true;
 };
 
-
+services.gnome.gnome-keyring.enable = true;
 
 # Configure keymap in X11
   services.xserver.xkb = {
