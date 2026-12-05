@@ -16,7 +16,7 @@ let
 
   spotiflac = wrapAppImage {
     pname = "spotiflac";
-    src = /home/YOUR_USER/AppImages/SpotiFLAC.AppImage;
+    src = /home/catniko/appimages/SpotiFLAC-v5.2.7-linux-x86_64.AppImage;
   };
 in
 {
