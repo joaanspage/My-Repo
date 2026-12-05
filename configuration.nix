@@ -12,6 +12,19 @@
       ./modulesorscripts/appimages.nix
 ];
 
+programs.appimage = {
+  enable = true;
+  binfmt = true;
+  package = pkgs.appimage-run.override {
+    extraPkgs = pkgs: with pkgs; [
+      json-glib
+      libsecret
+    ];
+  };
+};
+
+
+
 services.logind = {
   lidSwitch = "ignore";
   lidSwitchExternalPower = "ignore";
