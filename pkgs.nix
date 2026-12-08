@@ -58,7 +58,6 @@
     supertuxkart
     spotiflac
     emacs
-    vi
     vim
 
 # C / C++
