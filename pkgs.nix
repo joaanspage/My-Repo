@@ -59,7 +59,7 @@
     spotiflac
     emacs
     vim
-
+    pfetch
 # C / C++
   gcc
   gnumake

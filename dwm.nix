@@ -6,12 +6,18 @@ let
       ./dwm/patches/dmenu-xyw-5.2.diff
     ];
   });
+
+  stCustom = pkgs.st.overrideAttrs (oldAttrs: {
+    postPatch = (oldAttrs.postPatch or "") + ''
+      cp ${./st/config.h} config.h
+    '';
+  });
 in
 {
   services.picom = {
-  enable = true;
-  backend = "glx";
-};
+    enable = true;
+    backend = "glx";
+  };
 
   environment.sessionVariables = {
     XCURSOR_THEME = "Bibata-Modern-Classic";
@@ -21,17 +27,17 @@ in
   services.xserver.windowManager.dwm = {
     enable = true;
 
-  package = pkgs.dwm.overrideAttrs (oldAttrs: {
-  postPatch = (oldAttrs.postPatch or "") + ''
-  patch -p1 < ${./dwm/patches/barpadding-6.6.diff}
-  patch -p1 < ${./dwm/patches/logo.diff}
+    package = pkgs.dwm.overrideAttrs (oldAttrs: {
+      postPatch = (oldAttrs.postPatch or "") + ''
+        patch -p1 < ${./dwm/patches/barpadding-6.6.diff}
+        patch -p1 < ${./dwm/patches/logo.diff}
 
-  substituteInPlace dwm.c \
-    --replace-fail 'bh = drw->fonts->h + 2;' 'bh = drw->fonts->h + 6;'
+        substituteInPlace dwm.c \
+          --replace-fail 'bh = drw->fonts->h + 2;' 'bh = drw->fonts->h + 6;'
 
-  cp ${./dwm/config.h} config.h
-'';
-});
+        cp ${./dwm/config.h} config.h
+      '';
+    });
 
     extraSessionCommands = ''
       ${pkgs.feh}/bin/feh --bg-fill "/home/catniko/Pictures/Normal Photos/wallhaven-yqmy3k_1920x1080.png"
@@ -48,7 +54,7 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    st
+    stCustom
     kitty
     dmenuXYW
     pcmanfm
@@ -75,4 +81,3 @@ in
     };
   };
 }
-

@@ -1,3 +1,4 @@
+
 #include <X11/XF86keysym.h>
 /* See LICENSE file for copyright and license details. */
 
@@ -17,12 +18,12 @@ static const char *fonts[] = {
 
 static const char dmenufont[] = "JetBrainsMono Nerd Font:size=10";
 
-/* Mocha color palette */
-static const char col_bg[]      = "#211C19";
-static const char col_surface[] = "#342923";
-static const char col_brown[]   = "#604638";
-static const char col_accent[]  = "#B58B69";
-static const char col_text[]    = "#E8D8C8";
+/* Dark Rainforest color palette */
+static const char col_bg[]      = "#080D09";
+static const char col_surface[] = "#1E3825";
+static const char col_brown[]   = "#315B38";
+static const char col_accent[]  = "#70A957";
+static const char col_text[]    = "#D1E8B5";
 
 static const char *colors[][3] = {
     /*               fg          bg          border   */
