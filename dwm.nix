@@ -17,6 +17,14 @@ in
   services.picom = {
     enable = true;
     backend = "glx";
+    vSync = true;
+
+    fade = true;
+    fadeDelta = 5;
+    fadeSteps = [ 0.04 0.04 ];
+    fadeExclude = [
+      "class_g = 'dmenu'"
+    ];
   };
 
   environment.sessionVariables = {
@@ -33,14 +41,38 @@ in
         patch -p1 < ${./dwm/patches/logo.diff}
 
         substituteInPlace dwm.c \
-          --replace-fail 'bh = drw->fonts->h + 2;' 'bh = drw->fonts->h + 6;'
+          --replace-fail 'bh = drw->fonts->h + 2;' 'bh = drw->fonts->h + 6;' \
+          --replace-fail 'NetWMWindowTypeDialog, NetClientList, NetLast };' \
+                         'NetWMWindowTypeDialog, NetClientList, NetWMWindowOpacity, NetLast };' \
+          --replace-fail 'static void setmfact(const Arg *arg);' \
+                         'static void setmfact(const Arg *arg); static void setopacity(Client *c, double opacity);' \
+          --replace-fail 'netatom[NetClientList] = XInternAtom(dpy, "_NET_CLIENT_LIST", False);' \
+                         'netatom[NetClientList] = XInternAtom(dpy, "_NET_CLIENT_LIST", False); netatom[NetWMWindowOpacity] = XInternAtom(dpy, "_NET_WM_WINDOW_OPACITY", False);' \
+          --replace-fail 'if (!getrootptr(&x, &y))' \
+                         'setopacity(c, 0.75); if (!getrootptr(&x, &y))' \
+          --replace-fail 'XUngrabPointer(dpy, CurrentTime);' \
+                         'setopacity(c, 1.0); XUngrabPointer(dpy, CurrentTime);'
+
+        cat << 'EOF' >> dwm.c
+        void
+        setopacity(Client *c, double opacity)
+        {
+        	if (opacity >= 0 && opacity < 1) {
+        		unsigned long real_opacity = (unsigned long)(opacity * 0xffffffff);
+        		XChangeProperty(dpy, c->win, netatom[NetWMWindowOpacity], XA_CARDINAL,
+        		                32, PropModeReplace, (unsigned char *)&real_opacity, 1);
+        	} else {
+        		XDeleteProperty(dpy, c->win, netatom[NetWMWindowOpacity]);
+        	}
+        }
+        EOF
 
         cp ${./dwm/config.h} config.h
       '';
     });
 
     extraSessionCommands = ''
-      ${pkgs.feh}/bin/feh --bg-fill "/home/catniko/Pictures/Normal Photos/wallhaven-yqmy3k_1920x1080.png"
+      ${pkgs.feh}/bin/feh --bg-fill "/home/catniko/Pictures/Normal Photos/mountainagain.png"
 
       ${pkgs.xorg.xrandr}/bin/xrandr \
         --output HDMI-0 \
@@ -81,3 +113,4 @@ in
     };
   };
 }
+

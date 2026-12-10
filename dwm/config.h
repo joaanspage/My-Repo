@@ -13,17 +13,17 @@ static const int vertpad = 0;
 static const char *barlogo = "";
 
 static const char *fonts[] = {
-    "Iosevka Nerd Font:size=10"
+    "JetBrainsMono Nerd Font:size=10"
 };
 
 static const char dmenufont[] = "JetBrainsMono Nerd Font:size=10";
 
-/* Dark Rainforest color palette */
-static const char col_bg[]      = "#080D09";
-static const char col_surface[] = "#1E3825";
-static const char col_brown[]   = "#315B38";
-static const char col_accent[]  = "#70A957";
-static const char col_text[]    = "#D1E8B5";
+/* Afternoon Brown color palette */
+static const char col_bg[]      = "#211C18";
+static const char col_surface[] = "#382D24";
+static const char col_brown[]   = "#594433";
+static const char col_accent[]  = "#967453";
+static const char col_text[]    = "#D6C5AA";
 
 static const char *colors[][3] = {
     /*               fg          bg          border   */
@@ -88,8 +88,8 @@ static const char *kittycmd[] = { "kitty", NULL };
 /* keyboard shortcuts */
 static const Key keys[] = {
     /* Applications */
-    { MODKEY, XK_e, spawn, {.v = termcmd} },
-    { MODKEY, XK_Return, spawn, {.v = kittycmd} },
+    { MODKEY, XK_Return, spawn, {.v = termcmd} },
+    { MODKEY, XK_e, spawn, {.v = kittycmd} },
     { MODKEY, XK_d, spawn, {.v = dmenucmd} },
 
     /* Window management */
