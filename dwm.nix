@@ -1,3 +1,4 @@
+```nix
 { config, pkgs, inputs, lib, ... }:
 
 let
@@ -7,11 +8,6 @@ let
     ];
   });
 
-  stCustom = pkgs.st.overrideAttrs (oldAttrs: {
-    postPatch = (oldAttrs.postPatch or "") + ''
-      cp ${./st/config.h} config.h
-    '';
-  });
 in
 {
   services.picom = {
@@ -60,7 +56,7 @@ in
         	if (opacity >= 0 && opacity < 1) {
         		unsigned long real_opacity = (unsigned long)(opacity * 0xffffffff);
         		XChangeProperty(dpy, c->win, netatom[NetWMWindowOpacity], XA_CARDINAL,
-        		                32, PropModeReplace, (unsigned char *)&real_opacity, 1);
+        		               32, PropModeReplace, (unsigned char *)&real_opacity, 1);
         	} else {
         		XDeleteProperty(dpy, c->win, netatom[NetWMWindowOpacity]);
         	}
@@ -86,7 +82,7 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    stCustom
+    st
     kitty
     dmenuXYW
     pcmanfm
@@ -113,4 +109,4 @@ in
     };
   };
 }
-
+```
