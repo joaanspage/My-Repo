@@ -60,6 +60,7 @@
     emacs
     vim
     pfetch
+    cbonsai
 # C / C++
   gcc
   gnumake

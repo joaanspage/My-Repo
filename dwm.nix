@@ -49,7 +49,7 @@ in
           --replace-fail 'netatom[NetClientList] = XInternAtom(dpy, "_NET_CLIENT_LIST", False);' \
                          'netatom[NetClientList] = XInternAtom(dpy, "_NET_CLIENT_LIST", False); netatom[NetWMWindowOpacity] = XInternAtom(dpy, "_NET_WM_WINDOW_OPACITY", False);' \
           --replace-fail 'if (!getrootptr(&x, &y))' \
-                         'setopacity(c, 0.75); if (!getrootptr(&x, &y))' \
+                         'setopacity(c, 0.85); if (!getrootptr(&x, &y))' \
           --replace-fail 'XUngrabPointer(dpy, CurrentTime);' \
                          'setopacity(c, 1.0); XUngrabPointer(dpy, CurrentTime);'
 
