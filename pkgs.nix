@@ -61,6 +61,8 @@
     vim
     pfetch
     cbonsai
+    chatgpt
+
 # C / C++
   gcc
   gnumake
