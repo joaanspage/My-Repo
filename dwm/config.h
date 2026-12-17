@@ -43,6 +43,7 @@ static const Rule rules[] = {
 static const float mfact = 0.55;
 static const int nmaster = 1;
 static const int resizehints = 1;
+static const int refreshrate = 144;  /* refresh rate (per second) for client move/resize */
 static const int lockfullscreen = 1;
 
 static const Layout layouts[] = {
