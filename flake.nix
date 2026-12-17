@@ -5,9 +5,13 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nix-gaming.url = "github:fufexan/nix-gaming";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nix-gaming, ... }@inputs: {
+  outputs = { self, nixpkgs, nix-gaming, home-manager, ... }@inputs: {
     nixosConfigurations.solstice = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
@@ -16,9 +20,16 @@
       };
 
       modules = [
-        nix-gaming.nixosModules.pipewireLowLatency   
+        nix-gaming.nixosModules.pipewireLowLatency
         ./configuration.nix
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.backupFileExtension = "backup";
+          home-manager.users.catniko = import ./home.nix;
+        }
       ];
     };
-  }; 
+  };
 }

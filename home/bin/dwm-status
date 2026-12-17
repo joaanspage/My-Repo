@@ -1,0 +1,50 @@
+
+#!/usr/bin/env bash
+
+read_cpu() {
+    read -r _ user nice system idle iowait irq softirq steal guest guest_nice < /proc/stat
+    echo "$((user + nice + system + idle + iowait + irq + softirq + steal)) $((idle + iowait))"
+}
+
+read -r prev_total prev_idle < <(read_cpu)
+
+while true; do
+    sleep 1
+
+    read -r total idle < <(read_cpu)
+
+    diff_total=$((total - prev_total))
+    diff_idle=$((idle - prev_idle))
+
+    if (( diff_total > 0 )); then
+        cpu=$((100 * (diff_total - diff_idle) / diff_total))
+    else
+        cpu=0
+    fi
+
+    prev_total=$total
+    prev_idle=$idle
+
+    read -r ram_used ram_total < <(
+        awk '/MemTotal:/ {total=$2} /MemAvailable:/ {available=$2}
+        END {printf "%.1fG %.1fG", (total-available)/1048576, total/1048576}' /proc/meminfo
+    )
+
+    disk=$(df -hP / | awk 'NR==2 {print $3 "/" $2}')
+
+    audio_info=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)
+
+    if [[ "$audio_info" == *"[MUTED]"* ]]; then
+        audio="󰖁 MUTED"
+    elif [[ "$audio_info" =~ Volume:\ ([0-9.]+) ]]; then
+        volume=$(awk "BEGIN {printf \"%d\", ${BASH_REMATCH[1]} * 100}")
+        audio="󰕾 ${volume}%"
+    else
+        audio="󰖀 N/A"
+    fi
+
+    clock="$(date '+%d-%m-%Y %a %H:%M')"
+
+    xsetroot -name "󰋊 ${disk} | 󰍛 ${cpu}% | 󰘚 ${ram_used}/${ram_total} | ${audio}||${clock}"
+done
+

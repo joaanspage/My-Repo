@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+WALLPAPER_DIR="$HOME/Pictures/Normal Photos"
+
+selected=$(nsxiv -t -o "$WALLPAPER_DIR"/*)
+
+if [[ -n "$selected" ]]; then
+  feh --bg-fill "$selected"
+fi

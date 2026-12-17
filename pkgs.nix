@@ -60,9 +60,11 @@
     emacs
     vim
     pfetch
-    cbonsai
-    chatgpt
-
+    bonsai
+    bat
+    eza
+    nh
+    wineWow64Packages.full
 # C / C++
   gcc
   gnumake

@@ -6,7 +6,6 @@ let
       ./dwm/patches/dmenu-xyw-5.2.diff
     ];
   });
-
 in
 {
   services.picom = {
@@ -32,11 +31,11 @@ in
 
     package = pkgs.dwm.overrideAttrs (oldAttrs: {
       postPatch = (oldAttrs.postPatch or "") + ''
-        patch -p1 < ${./dwm/patches/barpadding-6.6.diff}
         patch -p1 < ${./dwm/patches/logo.diff}
 
         substituteInPlace dwm.c \
-          --replace-fail 'bh = drw->fonts->h + 2;' 'bh = drw->fonts->h + 6;' \
+          --replace-fail 'bh = drw->fonts->h + 2;' \
+                         'bh = drw->fonts->h + 4;' \
           --replace-fail 'NetWMWindowTypeDialog, NetClientList, NetLast };' \
                          'NetWMWindowTypeDialog, NetClientList, NetWMWindowOpacity, NetLast };' \
           --replace-fail 'static void setmfact(const Arg *arg);' \
@@ -46,19 +45,35 @@ in
           --replace-fail 'if (!getrootptr(&x, &y))' \
                          'setopacity(c, 0.85); if (!getrootptr(&x, &y))' \
           --replace-fail 'XUngrabPointer(dpy, CurrentTime);' \
-                         'setopacity(c, 1.0); XUngrabPointer(dpy, CurrentTime);'
+                         'setopacity(c, 1.0); XUngrabPointer(dpy, CurrentTime);' \
+          --replace-fail 'int x, w, tw = 0;' \
+                         'int x, w, tw = 0, cw; char *clock = NULL;' \
+          --replace-fail 'tw = TEXTW(stext) - lrpad + 2;' \
+                         'clock = strstr(stext, "||"); if (clock) { *clock = 0; clock += 2; } tw = TEXTW(stext) - lrpad + 2;' \
+          --replace-fail 'drw_text(drw, m->ww - tw, 0, tw, bh, 0, stext, 0);' \
+                         'drw_text(drw, m->ww - tw, 0, tw, bh, 0, stext, 0); if (clock) *(clock - 2) = 124;' \
+          --replace-fail 'm->sel->name' '""' \
+          --replace-fail 'drw_setscheme(drw, scheme[m->tagset[m->seltags] & 1 << i ? SchemeSel : SchemeNorm]);' \
+                         'drw_setscheme(drw, scheme[SchemeNorm]);' \
+          --replace-fail 'drw_map(drw, m->barwin, 0, 0, m->ww, bh);' \
+                         'if (clock) {
+            cw = TEXTW(clock);
+            drw_setscheme(drw, scheme[SchemeNorm]);
+            drw_text(drw, (m->ww - cw) / 2, 0, cw, bh, 0, clock, 0);
+          }
+          drw_map(drw, m->barwin, 0, 0, m->ww, bh);'
 
         cat << 'EOF' >> dwm.c
         void
         setopacity(Client *c, double opacity)
         {
-        	if (opacity >= 0 && opacity < 1) {
-        		unsigned long real_opacity = (unsigned long)(opacity * 0xffffffff);
-        		XChangeProperty(dpy, c->win, netatom[NetWMWindowOpacity], XA_CARDINAL,
-        		               32, PropModeReplace, (unsigned char *)&real_opacity, 1);
-        	} else {
-        		XDeleteProperty(dpy, c->win, netatom[NetWMWindowOpacity]);
-        	}
+          if (opacity >= 0 && opacity < 1) {
+            unsigned long real_opacity = (unsigned long)(opacity * 0xffffffff);
+            XChangeProperty(dpy, c->win, netatom[NetWMWindowOpacity], XA_CARDINAL,
+                            32, PropModeReplace, (unsigned char *)&real_opacity, 1);
+          } else {
+            XDeleteProperty(dpy, c->win, netatom[NetWMWindowOpacity]);
+          }
         }
         EOF
 
@@ -67,16 +82,16 @@ in
     });
 
     extraSessionCommands = ''
-      ${pkgs.feh}/bin/feh --bg-fill "/home/catniko/Pictures/Normal Photos/mountainagain.png"
+      ${pkgs.feh}/bin/feh --bg-fill "/home/catniko/Pictures/Normal Photos/wallhaven-p9jx2e_1920x1080.png"
 
-      ${pkgs.xorg.xrandr}/bin/xrandr \
+      ${pkgs.xrandr}/bin/xrandr \
         --output HDMI-0 \
         --mode 1920x1080 \
         --rate 144 \
         --primary \
         --output eDP-1-1 --off
 
-      ${pkgs.xorg.xrdb}/bin/xrdb -merge /home/catniko/.Xresources
+      ${pkgs.xrdb}/bin/xrdb -merge /home/catniko/.Xresources
     '';
   };
 

@@ -7,8 +7,6 @@ static const unsigned int borderpx = 2;
 static const unsigned int snap = 32;
 static const int showbar = 1;
 static const int topbar = 1;
-static const int sidepad = 100;
-static const int vertpad = 0;
 
 static const char *barlogo = "";
 
@@ -16,24 +14,23 @@ static const char *fonts[] = {
     "JetBrainsMono Nerd Font:size=10"
 };
 
-static const char dmenufont[] = "JetBrainsMono Nerd Font:size=10";
+static const char dmenufont[] = "monospace:size=9";
 
-/* Afternoon Brown color palette */
-static const char col_bg[]      = "#211C18";
-static const char col_surface[] = "#382D24";
-static const char col_brown[]   = "#594433";
-static const char col_accent[]  = "#967453";
-static const char col_text[]    = "#D6C5AA";
+/* Colors */
+static const char col_bg[] = "#000000";
+static const char col_text[] = "#FFFFFF";
+static const char col_highlight[] = "#FFFFFF";
+static const char col_brown[] = "#C4A484";
 
 static const char *colors[][3] = {
     /*               fg          bg          border   */
-    [SchemeNorm] = { col_text,   col_bg,      col_surface },
-    [SchemeSel]  = { col_bg,     col_accent,  col_accent  },
+    [SchemeNorm] = { col_text,   col_bg,     col_bg },
+    [SchemeSel]  = { col_text,   col_bg,     col_brown },
 };
 
 /* tagging */
 static const char *tags[] = {
-    "C", "A", "T", "N", "I", "K", "O", ":", "3"
+    "1", "2", "3", "4", "5", "6", "7", "8", "9"
 };
 
 static const Rule rules[] = {
@@ -75,7 +72,7 @@ static const char *dmenucmd[] = {
     "-fn", dmenufont,
     "-nb", col_bg,
     "-nf", col_text,
-    "-sb", col_accent,
+    "-sb", col_highlight,
     "-sf", col_bg,
     "-x", "40",
     "-z", "1840",

@@ -70,6 +70,7 @@ nix.settings = {
 
 fonts.packages = with pkgs; [
   nerd-fonts.jetbrains-mono
+  nerd-fonts.symbols-only
 ];
 
 environment.variables.GSETTINGS_SCHEMA_DIR =
