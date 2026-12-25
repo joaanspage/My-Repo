@@ -65,6 +65,7 @@
     eza
     nh
     wineWow64Packages.full
+
 # C / C++
   gcc
   gnumake

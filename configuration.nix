@@ -9,8 +9,12 @@
       #windowManager(dwm)     
      ./dwm.nix
       #modules
-      ./modulesorscripts/appimages.nix
+     ./modulesorscripts/appimages.nix
+      #kde session
+    #./kde.nix
+
 ];
+
 
 programs.appimage = {
   enable = true;
@@ -22,8 +26,6 @@ programs.appimage = {
     ];
   };
 };
-
-
 
 services.logind = {
   lidSwitch = "ignore";
@@ -67,6 +69,11 @@ nix.settings = {
  services.upower.enable = true;
 
  services.power-profiles-daemon.enable = true;
+
+hardware.bluetooth = {
+  enable = true;
+  powerOnBoot = true;
+};
 
 fonts.packages = with pkgs; [
   nerd-fonts.jetbrains-mono

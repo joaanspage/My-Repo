@@ -92,10 +92,13 @@
 
     shellAliases = {
       # NixOS
-      swflake = "sudo nixos-rebuild switch --flake /etc/nixos#solstice";
-      swnf = "sudo nixos-rebuild switch";
       nhsw = "nh os switch /etc/nixos -H solstice";
-      nhup = "nh os switch /etc/nixos -H solstice -u";
+      nhup = "nh os switch /etc/nixos -H solstice --update";
+      nhtest = "nh os test /etc/nixos -H solstice";
+      nhboot = "nh os boot /etc/nixos -H solstice";
+      nhbuild = "nh os build /etc/nixos -H solstice";
+      nhinfo = "nh os info";
+      nhclean = "nh clean all";
 
       snconf = "emacs -nw /etc/nixos/configuration.nix";
       snpkgs = "emacs -nw /etc/nixos/pkgs.nix";
